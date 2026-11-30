@@ -99,7 +99,7 @@ export function avaliarSensor(sensor: Sensor | undefined, leituras: LeituraColet
       ...base,
       situacao: 'desatualizada',
       confiavel: false,
-      detalhe: `Última leitura registrada ${formatarRelativo(registrada, agora)}; o esperado é uma leitura a cada ~${Math.max(1, Math.round(intervalo / 60_000))} min (limite de tolerância ≈ ${limiteH} h).`,
+      detalhe: `Última leitura registrada ${formatarRelativo(registrada, agora)}; o esperado é uma leitura a cada ~${Math.max(1, Math.round(intervalo / 60_000))}\u00a0min (limite de tolerância ≈ ${limiteH} h).`,
       ultimaMs: registrada,
     };
   }

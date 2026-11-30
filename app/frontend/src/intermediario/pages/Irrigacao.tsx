@@ -16,14 +16,14 @@ const LIMITE_OPERACOES = 5;
  * Irrigação da intermediária: estado geral e controle planta a planta (iniciar/parar), com validação, confirmação e retorno
  * que distingue comando enviado de execução confirmada. Modo (automático/manual), duração livre, histórico e consumo ficam na avançada.
  */
-export default function Irrigacao({ openMenu }: { openMenu?: () => void }) {
+export default function Irrigacao() {
   const { monitoradas, sessaoDa, historicoIrrigacao } = useIntermediario();
   // Em andamento primeiro; depois a ordem de urgência já aplicada por useHorta.
   const ordenadas = [...monitoradas].sort((a, b) => Number(sessaoDa(b.planta.id).estado === 'ligada') - Number(sessaoDa(a.planta.id).estado === 'ligada'));
 
   return (
     <>
-      <Header icon={<DropletIcon width={21} height={21} />} title="Irrigação" subtitle="Acompanhe e controle a irrigação de cada planta" onOpenMenu={openMenu} />
+      <Header icon={<DropletIcon width={21} height={21} />} title="Irrigação" subtitle="Acompanhe e controle a irrigação de cada planta" />
       <div className="page-body">
         {FONTE_DADOS.tipo === 'simulado' && (
           <p className="inter-aviso-fonte">Modo simulado: os comandos alteram apenas o estado exibido pelo sistema. Nenhum equipamento físico é acionado.</p>
@@ -67,7 +67,7 @@ export default function Irrigacao({ openMenu }: { openMenu?: () => void }) {
                   <span className="inter-atividade-icone" aria-hidden="true"><DropletIcon width={16} height={16} /></span>
                   <span>
                     <strong>{r.plantaNome} ({r.canteiro})</strong>
-                    <small>{formatarDataHora(r.timestamp)} · {r.duracaoMin} min · {formatarLitros(r.litros)} · {r.modo === 'automatica' ? 'automática' : 'manual'}</small>
+                    <small>{formatarDataHora(r.timestamp)} · {`${r.duracaoMin}\u00a0min`} · {formatarLitros(r.litros)} · {r.modo === 'automatica' ? 'automática' : 'manual'}</small>
                     <small>Umidade de {r.umidadeAntes}% para {r.umidadeDepois}%</small>
                   </span>
                 </li>

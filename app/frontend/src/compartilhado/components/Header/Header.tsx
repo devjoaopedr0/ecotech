@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ROTAS } from '../../../routes/paths';
 import { useNavigate } from 'react-router-dom';
 import { FONTE_DADOS } from '../../utils/fonteDados';
-import { AlertOctagonIcon, BellIcon, InfoIcon, MenuIcon, UserCircleIcon, LogoutIcon, GearIcon, WarningIcon } from '../icons';
+import { AlertOctagonIcon, BellIcon, InfoIcon, UserCircleIcon, LogoutIcon, GearIcon, WarningIcon } from '../icons';
 import { useAuth } from '../../context/AuthContext';
 import { usePlants } from '../../context/PlantsContext';
 import { ROTA_CONFIGURACOES } from '../../utils/nivel';
@@ -12,10 +12,9 @@ interface HeaderProps {
   title: string;
   subtitle: string;
   icon: ReactNode;
-  onOpenMenu?: () => void;
 }
 
-export default function Header({ title, subtitle, icon, onOpenMenu }: HeaderProps) {
+export default function Header({ title, subtitle, icon }: HeaderProps) {
   const [notifOpen, setNotifOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
@@ -57,11 +56,6 @@ export default function Header({ title, subtitle, icon, onOpenMenu }: HeaderProp
 
   return (
     <header className={`page-header ${rolado ? 'page-header-rolado' : ''}`}>
-      {onOpenMenu && (
-        <button className="mobile-menu-btn hide-desktop" onClick={onOpenMenu} aria-label="Abrir menu">
-          <MenuIcon width={22} height={22} />
-        </button>
-      )}
       <div className="page-header-icon" aria-hidden="true">{icon}</div>
       <div className="page-header-text">
         <h1>{title}</h1>

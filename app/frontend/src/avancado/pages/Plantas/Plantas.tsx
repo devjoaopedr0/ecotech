@@ -50,7 +50,7 @@ const formDe = (p?: Plant): FormPlanta => ({
   dataPlantio: p?.dataPlantio ?? '',
 });
 
-export default function Plantas({ openMenu }: { openMenu?: () => void }) {
+export default function Plantas() {
   const { plantas, atualizarPlanta, removerPlanta, historicoIrrigacao, culturas, atualizarCultura, fotosDe, adicionarFoto, removerFoto } = usePlants();
   const [busca, setBusca] = useState('');
   const [pagina, setPagina] = useState(1);
@@ -119,7 +119,7 @@ export default function Plantas({ openMenu }: { openMenu?: () => void }) {
 
   return (
     <>
-      <Header icon={<LeafIcon width={21} height={21} />} title="Plantas" subtitle="Gerencie suas plantas e faixas de umidade" onOpenMenu={openMenu} />
+      <Header icon={<LeafIcon width={21} height={21} />} title="Plantas" subtitle="Gerencie suas plantas e faixas de umidade" />
       <div className="page-body">
         <div className="plantas-layout">
           <Card

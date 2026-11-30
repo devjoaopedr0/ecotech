@@ -43,7 +43,7 @@ export default function AppRoutes() {
           element={
             <ProtectedRoute>
               <RotaDoNivel nivel="avancado">
-                <MainLayout>{(openMenu: () => void) => <Pagina openMenu={openMenu} />}</MainLayout>
+                <MainLayout><Pagina /></MainLayout>
               </RotaDoNivel>
             </ProtectedRoute>
           }
@@ -56,7 +56,7 @@ export default function AppRoutes() {
           element={
             <ProtectedRoute>
               <RotaDoNivel nivel="intermediario">
-                <IntermediarioLayout>{(openMenu: () => void) => <Pagina openMenu={openMenu} />}</IntermediarioLayout>
+                <IntermediarioLayout><Pagina /></IntermediarioLayout>
               </RotaDoNivel>
             </ProtectedRoute>
           }
@@ -69,7 +69,7 @@ export default function AppRoutes() {
           element={
             <ProtectedRoute>
               <RotaDoNivel nivel="basico">
-                <BasicoLayout>{(openMenu: () => void) => <Pagina openMenu={openMenu} />}</BasicoLayout>
+                <BasicoLayout><Pagina /></BasicoLayout>
               </RotaDoNivel>
             </ProtectedRoute>
           }

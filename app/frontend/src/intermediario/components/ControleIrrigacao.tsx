@@ -37,7 +37,7 @@ export default function ControleIrrigacao({ plantaId }: { plantaId: string }) {
     <div className="inter-irrig-controle">
       <p className="inter-irrig-estado">
         <strong>{rotuloEstadoIrrigacao(sessao, comando, simulado)}</strong>
-        {ligada && <> · há {sessao.decorridoMin} min{sessao.duracaoMin ? ` de ${sessao.duracaoMin}` : ''} · {sessao.origem === 'automatica' ? 'automática' : 'manual'}</>}
+        {ligada && <> · há {`${sessao.decorridoMin}\u00a0min`}{sessao.duracaoMin ? ` de ${sessao.duracaoMin}` : ''} · {sessao.origem === 'automatica' ? 'automática' : 'manual'}</>}
       </p>
 
       {ligada ? (

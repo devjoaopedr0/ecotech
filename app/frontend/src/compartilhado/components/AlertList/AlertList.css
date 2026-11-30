@@ -27,8 +27,9 @@
 .alert-item-meta a { color: var(--accent-blue); font-weight: 600; }
 .alert-item-meta a:hover { text-decoration: underline; }
 .alert-item-meta .meta-line { display: block; }
-/* "O que fazer": destacado como próxima ação. */
-.alert-item-meta .meta-action { order: -1; color: var(--text-primary); background: var(--water-tint); border-radius: var(--radius-xs); padding: 7px 10px; line-height: 1.45; }
+/* "O que fazer": destacado como próxima ação. Em bloco: inline, o fundo se partia em pedaços desalinhados quando o texto quebrava de linha. */
+.alert-item-meta .meta-line:has(> .meta-action) { order: -1; }
+.alert-item-meta .meta-action { display: block; color: var(--text-primary); background: var(--water-tint); border-radius: var(--radius-xs); padding: 7px 10px; line-height: 1.45; }
 .alert-item-meta .meta-action strong { color: var(--accent-blue); }
 
 .alert-item-detalhes { width: 100%; margin-top: 4px; font-size: 12.5px; color: var(--text-muted); }

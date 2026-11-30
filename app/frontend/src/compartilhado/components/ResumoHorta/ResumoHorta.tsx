@@ -1,6 +1,6 @@
 import { useHorta } from '../../hooks/useHorta';
 import type { NivelDashboard } from '../../types';
-import { formatarRelativo } from '../../utils/format';
+import { formatarRelativo, formatarIntervalo } from '../../utils/format';
 import { LIMITE_TEMPERATURA_ELEVADA } from '../../utils/alertas';
 import { faixaIdealMedia, saudeDaHorta } from '../../utils/horta';
 import Card from '../Card';
@@ -52,8 +52,8 @@ export default function ResumoHorta({ nivel = 'avancado' }: { nivel?: NivelDashb
         status={umidadeTom ? { tom: umidadeTom, texto: umidadeTexto } : { tom: 'offline', texto: umidadeTexto }}
         contexto={
           <>
-            {faixa && `Ideal ${faixa.min}–${faixa.max}%`}
-            {!essencial && ind.umidadeMinima !== null && ` · plantas ${ind.umidadeMinima}–${ind.umidadeMaxima}%`}
+            {faixa && `Ideal ${formatarIntervalo(faixa.min, faixa.max)}%`}
+            {!essencial && ind.umidadeMinima !== null && ind.umidadeMaxima !== null && ` · plantas ${formatarIntervalo(ind.umidadeMinima, ind.umidadeMaxima)}%`}
             {essencial && ind.ultimaLeituraMs ? ` · ${formatarRelativo(ind.ultimaLeituraMs, agora)}` : ''}
           </>
         }
@@ -65,8 +65,8 @@ export default function ResumoHorta({ nivel = 'avancado' }: { nivel?: NivelDashb
           rotulo="Temperatura do ar"
           valor={dec(temperatura.media)}
           unidade="°C"
-          status={temperatura.max > LIMITE_TEMPERATURA_ELEVADA ? { tom: 'atencao', texto: `Pico de ${dec(temperatura.max)} °C` } : { tom: 'ok', texto: `Abaixo de ${LIMITE_TEMPERATURA_ELEVADA} °C` }}
-          contexto={temperatura.sensores === 1 ? '1 sensor online' : `${temperatura.sensores} sensores · ${dec(temperatura.min)}–${dec(temperatura.max)} °C`}
+          status={temperatura.max > LIMITE_TEMPERATURA_ELEVADA ? { tom: 'atencao', texto: `Pico de ${dec(temperatura.max)}\u00a0°C` } : { tom: 'ok', texto: `Abaixo de ${LIMITE_TEMPERATURA_ELEVADA}\u00a0°C` }}
+          contexto={temperatura.sensores === 1 ? '1 sensor online' : `${temperatura.sensores} sensores · ${formatarIntervalo(dec(temperatura.min), dec(temperatura.max))}\u00a0°C`}
         />
       )}
 

@@ -37,7 +37,7 @@ const DURACOES: { valor: number | null; label: string }[] = [
   { valor: null, label: 'Até parar' },
 ];
 
-export default function Monitor({ openMenu }: { openMenu?: () => void }) {
+export default function Monitor() {
   const {
     plantas,
     plantaSelecionadaId,
@@ -65,7 +65,7 @@ export default function Monitor({ openMenu }: { openMenu?: () => void }) {
   if (!planta) {
     return (
       <>
-        <Header icon={<DropletIcon width={21} height={21} />} title="Monitor" subtitle="Acompanhe o tempo real de cada planta" onOpenMenu={openMenu} />
+        <Header icon={<DropletIcon width={21} height={21} />} title="Monitor" subtitle="Acompanhe o tempo real de cada planta" />
         <div className="page-body">
           <Card>Nenhuma planta cadastrada ainda.</Card>
         </div>
@@ -93,7 +93,7 @@ export default function Monitor({ openMenu }: { openMenu?: () => void }) {
 
   return (
     <>
-      <Header icon={<DropletIcon width={21} height={21} />} title="Monitor" subtitle="Acompanhe o tempo real de cada planta" onOpenMenu={openMenu} />
+      <Header icon={<DropletIcon width={21} height={21} />} title="Monitor" subtitle="Acompanhe o tempo real de cada planta" />
       <div className="page-body">
         <Card>
           <div className="monitor-select-row">
@@ -191,7 +191,7 @@ export default function Monitor({ openMenu }: { openMenu?: () => void }) {
                 </div>
                 {minutosSugeridos && (
                   <small className="api-hint">
-                    Sugestão: ~{minutosSugeridos} min para chegar a {alvo}% (resposta média de {ganhoPorMin!.toFixed(1).replace('.', ',')}% por minuto).
+                    Sugestão: ~{`${minutosSugeridos}\u00a0min`} para chegar a {alvo}% (resposta média de {ganhoPorMin!.toFixed(1).replace('.', ',')}% por minuto).
                   </small>
                 )}
               </div>
@@ -203,7 +203,7 @@ export default function Monitor({ openMenu }: { openMenu?: () => void }) {
                 <strong>
                   {irrigando
                     ? `Irrigando há ${formatarDuracao(sessao.decorridoMin)} (${sessao.origem === 'automatica' ? 'automática' : 'manual'}${
-                        sessao.duracaoMin ? `, programada ${sessao.duracaoMin} min` : ''
+                        sessao.duracaoMin ? `, programada ${sessao.duracaoMin}\u00a0min` : ''
                       })`
                     : 'Desligada'}
                 </strong>

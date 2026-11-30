@@ -101,8 +101,9 @@
   .inter-plantas { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 }
 @media (max-width: 560px) {
-  /* Atalhos em faixa horizontal rolável: não empurram o conteúdo principal para baixo. */
-  .inter-atalhos { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  /* Atalhos em faixa horizontal rolável: não empurram o conteúdo principal para baixo.
+     scroll-padding: sem ele o snap alinhava o 1º atalho na borda da tela (a faixa abria rolada 16px). */
+  .inter-atalhos { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
   .inter-atalhos::-webkit-scrollbar { display: none; }
   .inter-atalho { flex: 0 0 auto; max-width: 240px; scroll-snap-align: start; }
   .inter-status .btn { width: 100%; }

@@ -40,7 +40,7 @@ export default function DiagnosticoSensores() {
               {
                 key: 'frequencia',
                 header: 'Frequência esperada',
-                render: ({ leitura }) => (leitura.intervaloEsperadoMs ? `a cada ~${Math.max(1, Math.round(leitura.intervaloEsperadoMs / 60_000))} min` : 'Dados insuficientes'),
+                render: ({ leitura }) => (leitura.intervaloEsperadoMs ? `a cada ~${Math.max(1, Math.round(leitura.intervaloEsperadoMs / 60_000))}\u00a0min` : 'Dados insuficientes'),
               },
             ]}
           />

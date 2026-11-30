@@ -1,6 +1,7 @@
 import type { Alerta, ConsumoDia, Cultura, LeituraColetada, Plant, PlantStatus, Sensor, SensorTipo } from '../types';
 import { avaliarLeituraDaPlanta } from './sensores';
 import { statusDaPlanta } from './umidade';
+import { formatarIntervalo } from './format';
 
 /* ------------------------------------------------------------------ períodos */
 
@@ -52,9 +53,9 @@ export function ultimaLeituraDaPlanta(plantaId: string, leituras: LeituraColetad
 function avisoDeTemperatura(planta: Plant, cultura?: Cultura): string | null {
   if (!cultura) return null;
   const t = planta.temperatura;
-  const faixa = `${cultura.temperaturaMin}–${cultura.temperaturaMax} °C`;
-  if (t > cultura.temperaturaMax) return `Temperatura de ${t.toFixed(1)} °C acima da faixa da cultura (${faixa}).`;
-  if (t < cultura.temperaturaMin) return `Temperatura de ${t.toFixed(1)} °C abaixo da faixa da cultura (${faixa}).`;
+  const faixa = `${formatarIntervalo(cultura.temperaturaMin, cultura.temperaturaMax)}\u00a0°C`;
+  if (t > cultura.temperaturaMax) return `Temperatura de ${t.toFixed(1)}\u00a0°C acima da faixa da cultura (${faixa}).`;
+  if (t < cultura.temperaturaMin) return `Temperatura de ${t.toFixed(1)}\u00a0°C abaixo da faixa da cultura (${faixa}).`;
   return null;
 }
 
@@ -81,7 +82,7 @@ export function diagnosticarPlanta(planta: Plant, sensores: Sensor[], leituras: 
 
   const u = planta.umidadeAtual;
   const status = statusDaPlanta(planta);
-  const limites = `${planta.umidadeMinima}–${planta.umidadeMaxima}%`;
+  const limites = `${formatarIntervalo(planta.umidadeMinima, planta.umidadeMaxima)}%`;
 
   if (status === 'critico') {
     return { ...base, estado: 'critico', ultimaLeituraMs: registrada, motivo: `Umidade de ${u}%, abaixo do limite crítico (${planta.umidadeCritica}%).`, recomendacao: 'Verifique o canteiro e irrigue assim que possível.' };
@@ -163,7 +164,7 @@ export interface SituacaoHorta {
 /** Situação geral da horta: a mesma regra e os mesmos textos nas duas dashboards. */
 export function situacaoDaHorta(ind: Indicadores): SituacaoHorta {
   if (ind.totalPlantas === 0) return { nivel: 'atencao', titulo: 'Sem plantas cadastradas', texto: 'Cadastre plantas para acompanhar a horta.' };
-  if (ind.criticas > 0) return { nivel: 'critico', titulo: 'Horta em estado crítico', texto: `${ind.criticas} planta(s) com umidade crítica.` };
+  if (ind.criticas > 0) return { nivel: 'critico', titulo: 'Horta em estado crítico', texto: `${ind.criticas} ${ind.criticas === 1 ? 'planta' : 'plantas'} com umidade crítica.` };
   if (ind.alertasAtivos > 0) return { nivel: 'atencao', titulo: 'Horta requer atenção', texto: 'Há alertas que precisam ser verificados.' };
   return { nivel: 'ok', titulo: 'Horta saudável', texto: 'Tudo funcionando normalmente.' };
 }
@@ -358,7 +359,7 @@ export function tendenciaDaPlanta(planta: Plant, leituras: LeituraColetada[], ag
   const janelaHoras = n >= 2 ? (pontos[n - 1].ts - pontos[0].ts) / 3_600_000 : 0;
   const vazio = (limitacao: string): TendenciaMedida => ({ direcao: 'inconclusiva', taxaPorHora: null, variacao: n >= 2 ? pontos[n - 1].umidade - pontos[0].umidade : null, leituras: n, janelaHoras, r2: null, horasAteCritico: null, limitacao });
 
-  if (n < TENDENCIA_MIN_LEITURAS) return vazio(`Apenas ${n} leitura(s) nas últimas 12 h; são necessárias ${TENDENCIA_MIN_LEITURAS}.`);
+  if (n < TENDENCIA_MIN_LEITURAS) return vazio(`Apenas ${n} ${n === 1 ? 'leitura' : 'leituras'} nas últimas 12 h; são necessárias ${TENDENCIA_MIN_LEITURAS}.`);
   if (janelaHoras < TENDENCIA_MIN_JANELA_H) return vazio(`As leituras cobrem só ${janelaHoras.toFixed(1).replace('.', ',')} h; são necessárias ${TENDENCIA_MIN_JANELA_H} h.`);
 
   const x = pontos.map((p) => (p.ts - pontos[0].ts) / 3_600_000);

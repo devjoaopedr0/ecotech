@@ -18,7 +18,7 @@ export default function IrrigacaoResumo() {
     <>
       <div className="info-row"><span>Estado</span><strong>{irrigacoesAtivas > 0 ? `Em andamento: ${ativas.map((p) => p.nome).join(', ')}` : 'Em espera'}</strong></div>
       <div className="info-row"><span>Reservatório</span><strong>{textoReservatorio}</strong></div>
-      <div className="info-row"><span>Última operação</span><strong>{ultima ? `${ultima.plantaNome} · ${formatarDataHora(ultima.timestamp)} · ${ultima.duracaoMin} min · ${formatarLitros(ultima.litros)}` : 'Sem histórico de irrigação'}</strong></div>
+      <div className="info-row"><span>Última operação</span><strong>{ultima ? `${ultima.plantaNome} · ${formatarDataHora(ultima.timestamp)} · ${ultima.duracaoMin}\u00a0min · ${formatarLitros(ultima.litros)}` : 'Sem histórico de irrigação'}</strong></div>
       {falhas.length > 0 && <p className="inter-comando inter-comando-falhou">Falha confirmada no envio de comando de irrigação ({falhas.length}). Veja a Central de atenção.</p>}
       <p className="inter-irrig-link"><Link className="link-btn" to={ROTAS_INTER.irrigacao}>Abrir controle de irrigação</Link></p>
     </>

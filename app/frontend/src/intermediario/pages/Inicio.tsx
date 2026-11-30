@@ -18,13 +18,13 @@ const LIMITE_RECOMENDACOES = 3;
  *  4. Decisão — central de atenção, recomendações, irrigação e atividades recentes
  * A lista completa de plantas, com busca e filtros, fica em Plantas. Telemetria e dados brutos ficam na avançada.
  */
-export default function Inicio({ openMenu }: { openMenu?: () => void }) {
+export default function Inicio() {
   const { central, recomendacoes, atividades } = useIntermediario();
   const navigate = useNavigate();
 
   return (
     <>
-      <Header icon={<HomeIcon width={21} height={21} />} title="Início" subtitle="Como está a sua horta hoje" onOpenMenu={openMenu} />
+      <Header icon={<HomeIcon width={21} height={21} />} title="Início" subtitle="Como está a sua horta hoje" />
       <div className="page-body">
         <StatusDados />
         <ResumoInteligente />

@@ -13,6 +13,45 @@ Registro do que foi feito no projeto, com base nos commits enviados ao GitHub (`
 
 ---
 
+## 30/11/2026 — Front levado para o monorepo (`app/frontend`)
+
+O conteúdo do commit `2591887` do [ecotech-sistema-front](https://github.com/Marcos023-Mv/ecotech-sistema-front) (barra inferior, integração com a API e correções de formatação, descritos na entrada abaixo) foi copiado para `app/frontend/` do [monorepo](https://github.com/devjoaopedr0/ecotech), sobre o `9cd170b`. Os dois repositórios não têm histórico em comum, então a cópia é de arquivos (`git archive`), sem merge.
+
+- Nenhum arquivo do `app/frontend` anterior foi removido. O `docs/DASHBOARD_AVANÇADO.md`, que só existia no monorepo, foi mantido e agora é linkado na tabela de níveis do README.
+- **`.env.example` voltou:** tinha sido apagado no `e8982a1`, mas o README da raiz e o deste painel mandam rodar `cp .env.example .env`. O arquivo só contém `VITE_API_URL=http://localhost:3333` (nenhum segredo; o `.env` continua no `.gitignore`).
+- **Contrato da API conferido com `app/backend`:** todas as chamadas do front batem com os controllers e DTOs (rotas, métodos, corpos, enums e limites), menos o **cadastro**: o front chama `POST /usuarios` com `{ nome, email, usuario, senha, nivel }`, e o backend só tem `POST /auth/register` com `{ name, email, password }` (e recusa campos extras). Mantido assim por decisão do time; no modo API, a conta é criada pelo Swagger. Registrado no README (seção *Cadastro*) e no roadmap (`docs/ANALISE_E_ROADMAP.md` da raiz).
+
+---
+
+## 30/11/2026 — Barra de navegação inferior no celular e correções de formatação (não commitado)
+
+**Integração com o repositório novo.** O `origin` passou a ser [Marcos023-Mv/ecotech-sistema-front](https://github.com/Marcos023-Mv/ecotech-sistema-front). O `main` de lá (`3ccbfb1`, Marcos, 20/11) não tem histórico em comum com o local, então o `git pull` comum é recusado. O `main` local foi posto no `origin/main` e as alterações locais reaplicadas por cima (merge de 3 vias com base em `473ae41`). Backup: branch `backup-main-antes-do-pull` (os 3 commits locais) e o stash *"alteracoes locais + tabbar (antes do pull)"*. Conflitos resolvidos mantendo os dois lados:
+- **Layout:** fica o que veio do remoto (esqueleto na primeira carga, `LimiteDeErro` por tela, `<main id="conteudo">`, cabeçalho fixo, rodapé do menu com nível e fonte de dados); sai só o menu gaveta, substituído pela barra inferior.
+- **API:** fica a camada local (login real, refresh token, DTOs/mappers) mais o `cadastrarUsuario` e o `ApiError.detalhe` do remoto. `mensagemDeErro` agora recebe o corpo já lido, que também vai para `ApiError.detalhe`.
+- **Cadastro:** o de 4 etapas do remoto, adaptado ao login por e-mail e assíncrono (`await login(conta.email, senha)`) e com o nível salvo pelo e-mail.
+- **Pendência:** com `VITE_API_URL`, o cadastro chama `POST /usuarios`, que o backend não tem (lá existe `POST /auth/register`, só com nome, e-mail e senha). Registrado nos "Próximos passos" do README.
+
+**Navegação no celular (até 900px): barra inferior no estilo do iOS** (`compartilhado/components/TabBar/`)
+- Substitui o menu lateral e o botão ☰, que cobriam a tela. O `Sidebar` renderiza os mesmos itens no menu lateral (desktop) e na `TabBar` (celular), então cada nível continua definindo o menu num lugar só.
+- Até 5 abas (limite recomendado pela Apple). Com mais itens (avançada: 7), ficam 4 abas + **Mais**, que abre uma folha de baixo para cima com o restante. A folha fecha tocando fora, no botão "Fechar", com `Esc`, arrastando para baixo ou ao trocar de tela; a aba "Mais" fica ativa quando a tela atual está dentro dela.
+- `NavItem.shortLabel`: rótulo curto para a barra ("Configurações" → "Ajustes", "Minhas plantas" → "Plantas").
+- Fundo translúcido com desfoque, aba ativa em verde (mesma cor do menu lateral), contador vermelho no ícone ("9+" acima de 9), área de toque ≥ 46px e respeito à área do indicador de início do iPhone (`viewport-fit=cover` no `index.html` + `env(safe-area-inset-bottom)`).
+- A barra some enquanto o teclado virtual está aberto, para não cobrir o campo em edição. O fim da página reserva espaço para ela (`--tabbar-altura`). Sem animações com `prefers-reduced-motion`.
+- Removidos `onOpenMenu`/`openMenu` (Header, páginas, `AppRoutes`, `routeConfig`) e o estado do menu gaveta no `MainLayout`, que passa a receber `sidebar` em vez de `renderSidebar`.
+
+**Correções de formatação e proporção** (verificadas nas 18 telas, em 360, 390, 430, 768 e 1366px de largura)
+- **Faixas e unidades partidas no fim da linha** ("27–" numa linha e "71%" na outra; "33,4" e "°C"; "4" e "min"): nova `formatarIntervalo(min, max)` em `utils/format.ts`, com *word joiner* em volta do traço, aplicada nas faixas visíveis. `formatarLitros`, `formatarRelativo` e os textos com "°C" e "min" passam a usar espaço inquebrável (` `) entre o número e a unidade. O CSV exportado não muda, porque usa os números crus.
+- **Mapa da horta (intermediária e avançada):** em telas estreitas, os nomes eram cortados sem reticências ("Manjeric", "Cebolinh"). As reticências não funcionavam porque o nome ficava num contêiner flex; o texto ganhou um `span` próprio (`.mapa-planta-texto`). Até 420px, cada planta vira um bloquinho com o estado e a umidade em cima e o nome inteiro embaixo.
+- **"O que fazer" nos alertas:** o destaque era um `span` inline com fundo e padding, que se partia em pedaços desalinhados quando o texto quebrava de linha. Agora é bloco. O `order: -1` passou para o item da lista (`:has(> .meta-action)`), onde tem efeito.
+- **Selo de status no Monitor** ("42/100 · Crítico"): o seletor `.monitor-plant-side-item span`, feito para o rótulo, também pegava o `StatusBadge`, que virava bloco e perdia o espaço entre ícone e texto. Restrito a `> span:first-child`.
+- **Atalhos da intermediária:** a faixa horizontal abria já rolada 16px (o `scroll-snap` alinhava o primeiro atalho na borda da tela). Corrigido com `scroll-padding-inline: 16px`.
+- **Dashboard (avançada) no celular:** os 10 cartões de estatística ficavam um por linha (~1.300px de rolagem até o gráfico). Agora são 2 por linha (1 abaixo de 340px), e o último cartão de cada grupo de 5 ocupa a linha inteira.
+- **Plurais improvisados:** "1 planta(s) com umidade crítica", "planta(s) sem leitura" e "leitura(s)" agora usam singular ou plural conforme o número. Fica de fora o "dia(s)" da comparação entre períodos, em que a unidade é fixa por métrica.
+
+Testes: 85 passando (o teste do detalhe do sensor passou a esperar `47 min`). Build ok.
+
+---
+
 ## 16/11/2026 — Evolução visual e de UX das três dashboards (não commitado)
 
 **Design system**
@@ -49,6 +88,20 @@ Registro do que foi feito no projeto, com base nos commits enviados ao GitHub (`
 **Responsividade**: métricas em 2 colunas no celular, atalhos em faixa horizontal, canteiros com plantas lado a lado, painel da planta rola até a vista ao selecionar.
 
 Testes: 85 passando (6 novos para o índice de saúde; caso novo no teste do resumo da básica).
+
+---
+
+## 30/10/2026 — Migração para o monorepo e integração com a API
+
+O frontend passou a viver em `app/frontend/` do repositório [devjoaopedr0/ecotech](https://github.com/devjoaopedr0/ecotech). A versão de lá ainda tinha a estrutura antiga (`src/pages`, `src/components`…), mas trazia a integração com o backend (commit `3dd43f3`, "conecta a camada de API ao backend"). Ela foi portada para a estrutura nova, com as três dashboards:
+
+- **Camada de API** (`src/compartilhado/api/`): cliente com Bearer, refresh automático no 401 e timeout; sessão JWT (`session.ts`); DTOs e mappers entre o backend e as telas. `VITE_API_KEY` removido.
+- **Login real** (`AuthContext`, `Login`): entrada por e-mail e senha. O nível da dashboard continua sendo aplicado no login e passa a ser guardado pelo **e-mail** (o cadastro também salva pelo e-mail).
+- **PlantsContext em dois modos:** sem `VITE_API_URL`, a simulação de sempre; com ela, os dados vêm do backend (ao entrar e a cada 15 s) e as alterações vão para a API. Os comandos de irrigação manuais continuam registrando *enviando / enviado / falhou* (`comandosIrrigacao`), agora com as chamadas `iniciarIrrigacao` / `pararIrrigacao` da API.
+- **Configurações:** troca de senha (mínimo de 8 caracteres, regra do backend) e notificações salvas pela API; o e-mail do perfil vem da sessão.
+- **Tipos:** `Sensor.dispositivoId`; `LeituraColetada.bruto` pode ser `null` (Relatórios mostra "—").
+- **Header / indicador de dados:** mostra "Conectado à API" quando `VITE_API_URL` está definido (antes era sempre "Dados simulados").
+- **README** unificado: o do monorepo (modo API, modo simulado, como rodar) com os níveis de dashboard e a estrutura de pastas nova. O `CHANGELOG.md` antigo de `app/frontend/` foi substituído por este (`docs/CHANGELOG.md`), que já continha o mesmo histórico.
 
 ---
 

@@ -48,7 +48,7 @@ function formatarValor(s: Sensor): string {
   return `${s.valor}%`;
 }
 
-export default function Sensores({ openMenu }: { openMenu?: () => void }) {
+export default function Sensores() {
   const { sensores, plantas, leituras, agora, configurarSensor } = usePlants();
   const [calibrando, setCalibrando] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<SensorTipo | 'todos'>('todos');
@@ -59,7 +59,7 @@ export default function Sensores({ openMenu }: { openMenu?: () => void }) {
 
   return (
     <>
-      <Header icon={<WifiIcon width={21} height={21} />} title="Sensores" subtitle="Leituras dos dispositivos de monitoramento" onOpenMenu={openMenu} />
+      <Header icon={<WifiIcon width={21} height={21} />} title="Sensores" subtitle="Leituras dos dispositivos de monitoramento" />
       <div className="page-body">
         <div className="sensores-stats">
           <Card className="dash-stat">

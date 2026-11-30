@@ -1,6 +1,6 @@
 import type { Alerta, LeituraColetada, Plant, PlantStatus, RegistroIrrigacao } from '../../compartilhado/types';
 import { statusDaPlanta } from '../../compartilhado/utils/umidade';
-import { formatarLitros } from '../../compartilhado/utils/format';
+import { formatarLitros, formatarIntervalo } from '../../compartilhado/utils/format';
 
 export type TipoAtividade = 'umidade' | 'irrigacao_inicio' | 'irrigacao_fim';
 
@@ -34,7 +34,7 @@ export function atividadesRecentes(plantas: Plant[], leituras: LeituraColetada[]
       ts: r.timestamp,
       tipo: 'irrigacao_fim',
       titulo: 'Irrigação concluída',
-      detalhe: `${r.plantaNome} (${r.canteiro}): ${r.duracaoMin} min, ${formatarLitros(r.litros)}. Umidade de ${r.umidadeAntes}% para ${r.umidadeDepois}%.`,
+      detalhe: `${r.plantaNome} (${r.canteiro}): ${r.duracaoMin}\u00a0min, ${formatarLitros(r.litros)}. Umidade de ${r.umidadeAntes}% para ${r.umidadeDepois}%.`,
       severidade: 'ideal',
       plantaId: r.plantaId,
     });
@@ -53,7 +53,7 @@ export function atividadesRecentes(plantas: Plant[], leituras: LeituraColetada[]
         ts: l.ts,
         tipo: 'umidade',
         titulo: depois === 'ideal' ? 'Umidade voltou ao normal' : depois === 'critico' ? 'Umidade ficou crítica' : 'Umidade saiu da faixa',
-        detalhe: depois === 'ideal' ? `${p.nome}: ${l.umidade}%, dentro dos limites (${p.umidadeMinima}–${p.umidadeMaxima}%).` : `${p.nome}: ${l.umidade}%, ${faixa}.`,
+        detalhe: depois === 'ideal' ? `${p.nome}: ${l.umidade}%, dentro dos limites (${formatarIntervalo(p.umidadeMinima, p.umidadeMaxima)}%).` : `${p.nome}: ${l.umidade}%, ${faixa}.`,
         severidade: depois,
         plantaId: p.id,
       });

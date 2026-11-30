@@ -5,9 +5,9 @@ import { LimiteDeErro, PaginaCarregando } from '../components/EstadosPagina';
 import './MainLayout.css';
 
 interface MainLayoutProps {
-  /** Sidebar alternativa (recebe o fechamento do menu mobile). Padrão: menu da dashboard avançada. */
-  renderSidebar?: (fecharMenu: () => void) => ReactNode;
-  children: ReactNode | ((openMenu: () => void) => ReactNode);
+  /** Menu alternativo. Padrão: menu da dashboard avançada. */
+  sidebar?: ReactNode;
+  children: ReactNode;
 }
 
 /** Primeira abertura da sessão: mostra o esqueleto enquanto os dados iniciais são montados (será o tempo real da API). */
@@ -33,32 +33,16 @@ function usePrimeiraCarga() {
   return carregando;
 }
 
-export default function MainLayout({ children, renderSidebar }: MainLayoutProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export default function MainLayout({ children, sidebar }: MainLayoutProps) {
   const carregando = usePrimeiraCarga();
   const { pathname } = useLocation();
-
-  // Esc fecha o menu no celular.
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false);
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [mobileOpen]);
 
   return (
     <div className="main-layout">
       <div className="bg-glow" aria-hidden="true" />
-      <div className={`sidebar-shell ${mobileOpen ? 'sidebar-shell-open' : ''}`}>
-        {renderSidebar ? renderSidebar(() => setMobileOpen(false)) : <Sidebar onNavigate={() => setMobileOpen(false)} />}
-      </div>
-      {mobileOpen && <div className="sidebar-scrim" onClick={() => setMobileOpen(false)} aria-hidden="true" />}
+      <div className="sidebar-shell">{sidebar ?? <Sidebar />}</div>
       <main className="main-content" id="conteudo">
-        {carregando ? (
-          <PaginaCarregando />
-        ) : (
-          <LimiteDeErro chave={pathname}>{typeof children === 'function' ? children(() => setMobileOpen(true)) : children}</LimiteDeErro>
-        )}
+        {carregando ? <PaginaCarregando /> : <LimiteDeErro chave={pathname}>{children}</LimiteDeErro>}
       </main>
     </div>
   );

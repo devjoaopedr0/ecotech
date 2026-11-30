@@ -40,7 +40,7 @@ const PERIODOS: { value: PeriodoId; label: string }[] = [
 
 const CONDICAO = { ensolarado: 'Ensolarado', parcial: 'Parcialmente nublado', nublado: 'Nublado', chuva: 'Chuva' } as const;
 
-export default function VisaoGeral({ openMenu }: { openMenu?: () => void }) {
+export default function VisaoGeral() {
   const { plantas, leituras: leiturasColetadas, alertas, algumaIrrigando, resumoConsumo, recomendacoes, clima, eficiencia, indicadores: ind, setPlantaSelecionadaId } = useHorta();
   const navigate = useNavigate();
   const abrirNoMonitor = (id: string) => {
@@ -58,7 +58,7 @@ export default function VisaoGeral({ openMenu }: { openMenu?: () => void }) {
         icon={<HomeIcon width={21} height={21} />}
         title="Visão Geral"
         subtitle="Resumo do sistema"
-        onOpenMenu={openMenu}
+       
       />
       <div className="page-body">
         <ResumoHorta />

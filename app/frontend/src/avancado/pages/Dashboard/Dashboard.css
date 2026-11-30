@@ -39,6 +39,14 @@
   .dash-mid-row, .dash-bottom-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  /* Duas por linha: em coluna única eram 10 cartões de largura inteira para um número cada (~1.300px antes do gráfico). */
+  .dash-stats-row { gap: 10px; }
+  .dash-stats-row .dash-stat { padding: 14px; gap: 6px; }
+  .dash-stats-row .dash-stat strong { font-size: 22px; }
+  /* Cada linha tem 5 cartões: o último ocupa a largura toda em vez de deixar meia linha vazia. */
+  .dash-stats-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 340px) {
   .dash-stats-row { grid-template-columns: 1fr; }
 }
 .water-tagline { margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: var(--accent-green-strong); }

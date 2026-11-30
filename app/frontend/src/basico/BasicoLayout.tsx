@@ -4,9 +4,9 @@ import SidebarBasico from './SidebarBasico';
 import './basico.css';
 
 /**
- * Shell da dashboard básica: o MESMO layout das outras (menu lateral, cabeçalho, tema, responsividade).
+ * Shell da dashboard básica: o MESMO layout das outras (menu lateral/barra inferior, cabeçalho, tema, responsividade).
  * O que muda é o conteúdo: menu mínimo, textos simples e botões grandes.
  */
-export default function BasicoLayout({ children }: { children: ReactNode | ((openMenu: () => void) => ReactNode) }) {
-  return <MainLayout renderSidebar={(fecharMenu) => <SidebarBasico onNavigate={fecharMenu} />}>{children}</MainLayout>;
+export default function BasicoLayout({ children }: { children: ReactNode }) {
+  return <MainLayout sidebar={<SidebarBasico />}>{children}</MainLayout>;
 }

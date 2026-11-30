@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-Crie uma conta em `POST /auth/register` (pelo Swagger) e entre com ela no painel. Sem `VITE_API_URL`, o frontend roda sozinho com dados simulados e aceita qualquer login.
+Crie uma conta em `POST /auth/register` (pelo Swagger) e entre com ela no painel. A tela de cadastro do painel ainda não funciona no modo API (envia para `POST /usuarios`, rota que o backend não tem). Sem `VITE_API_URL`, o frontend roda sozinho com dados simulados e aceita qualquer login.
 
 Os detalhes de cada parte estão no README do [backend](app/backend/README.md) e do [frontend](app/frontend/README.md).
 

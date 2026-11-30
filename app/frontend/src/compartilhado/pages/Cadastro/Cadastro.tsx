@@ -157,9 +157,10 @@ export default function Cadastro() {
         senha: form.senha,
         nivel,
       });
-      // O nível fica salvo na conta e é ele que o login usa para abrir a dashboard certa.
-      salvarNivel(conta.usuario, conta.nivel);
-      if (!login(conta.usuario, form.senha)) throw new ApiError(0, 'Falha ao entrar na conta criada.');
+      // O nível fica salvo pelo e-mail, que é o que o login usa para abrir a dashboard certa.
+      salvarNivel(conta.email, conta.nivel);
+      const erroLogin = await login(conta.email, form.senha);
+      if (erroLogin) throw new ApiError(0, erroLogin);
       setNivelFinal(conta.nivel);
       setForm((f) => ({ ...f, senha: '', confirmarSenha: '' }));
       setEtapa(4);

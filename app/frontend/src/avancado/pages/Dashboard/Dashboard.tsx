@@ -44,7 +44,7 @@ function baixarCSV(nomeArquivo: string, linhas: string[][]) {
   URL.revokeObjectURL(url);
 }
 
-export default function Dashboard({ openMenu }: { openMenu?: () => void }) {
+export default function Dashboard() {
   const { plantas, algumaIrrigando, irrigacoesAtivas, historicoIrrigacao, consumo, resumoConsumo, alertas, tarifaM3, leituras: leiturasColetadas, agora, indicadores: ind, situacao } = useHorta();
   const [periodo, setPeriodo] = useState<PeriodoId>('7d');
   const [periodoOpen, setPeriodoOpen] = useState(false);
@@ -87,7 +87,7 @@ export default function Dashboard({ openMenu }: { openMenu?: () => void }) {
 
   return (
     <>
-      <Header icon={<DashboardIcon width={21} height={21} />} title="Dashboard" subtitle="Dados, gráficos e relatórios" onOpenMenu={openMenu} />
+      <Header icon={<DashboardIcon width={21} height={21} />} title="Dashboard" subtitle="Dados, gráficos e relatórios" />
       <div className="page-body">
         <div className="dash-stats-row">
           <Card className="dash-stat">
@@ -127,7 +127,7 @@ export default function Dashboard({ openMenu }: { openMenu?: () => void }) {
           <Card className="dash-stat">
             <span className="dash-stat-label"><LeafIcon width={16} height={16} /> Plantas monitoradas</span>
             <strong>{ind.plantasComLeitura}</strong>
-            <span className="dash-stat-sub">{ind.dispositivos.online} de {ind.dispositivos.total} sensores online{ind.semDados > 0 ? ` · ${ind.semDados} planta(s) sem leitura` : ''}</span>
+            <span className="dash-stat-sub">{ind.dispositivos.online} de {ind.dispositivos.total} sensores online{ind.semDados > 0 ? ` · ${ind.semDados} ${ind.semDados === 1 ? 'planta' : 'plantas'} sem leitura` : ''}</span>
           </Card>
           <Card className="dash-stat">
             <span className="dash-stat-label"><HealthyIcon width={16} height={16} /> Plantas saudáveis</span>

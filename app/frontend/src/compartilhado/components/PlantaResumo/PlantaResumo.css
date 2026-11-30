@@ -20,7 +20,8 @@
 .monitor-bar { height: 6px; border-radius: 4px; background: var(--bg-input); margin-top: 8px; overflow: hidden; }
 .monitor-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-green), var(--accent-blue)); border-radius: 4px; transition: width 0.3s ease; }
 .monitor-plant-side { display: flex; flex-direction: column; gap: 16px; border-left: 1px solid var(--border-subtle); padding-left: 22px; }
-.monitor-plant-side-item span { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+/* Só o rótulo (1º filho): o seletor amplo também pegava o StatusBadge, que virava bloco e perdia o espaço entre ícone e texto. */
+.monitor-plant-side-item > span:first-child { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
 .monitor-plant-side-item strong { font-size: 14.5px; color: var(--text-primary); }
 
 @media (max-width: 900px) {

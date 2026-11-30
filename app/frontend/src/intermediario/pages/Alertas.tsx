@@ -5,12 +5,12 @@ import { CentralAtencao, RecomendacoesLista } from '../components';
 import { useIntermediario } from '../useIntermediario';
 
 /** Alertas da intermediária: toda a Central de atenção (por prioridade) e as recomendações, sempre com a ação a tomar. */
-export default function Alertas({ openMenu }: { openMenu?: () => void }) {
+export default function Alertas() {
   const { central, recomendacoes } = useIntermediario();
 
   return (
     <>
-      <Header icon={<BellIcon width={21} height={21} />} title="Alertas" subtitle="O que precisa de atenção" onOpenMenu={openMenu} />
+      <Header icon={<BellIcon width={21} height={21} />} title="Alertas" subtitle="O que precisa de atenção" />
       <div className="page-body">
         <Card title="Central de atenção" icon={<BellIcon width={18} height={18} />}>
           <CentralAtencao itens={central} />

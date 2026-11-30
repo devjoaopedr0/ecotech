@@ -10,13 +10,9 @@ import { Alertas, Inicio, Irrigacao, MinhasPlantas, PlantaDetalhe } from '../int
 import { Inicio as InicioBasico, Plantas as PlantasBasico } from '../basico';
 import { ROTAS, ROTAS_BASICO, ROTAS_INTER } from './paths';
 
-export interface PaginaProps {
-  openMenu?: () => void;
-}
-
 export interface RotaPrivada {
   path: string;
-  pagina: ComponentType<PaginaProps>;
+  pagina: ComponentType;
 }
 
 /** Telas autenticadas (com Sidebar/Header). Para criar uma tela nova: adicione o caminho em paths.ts e uma linha aqui. */

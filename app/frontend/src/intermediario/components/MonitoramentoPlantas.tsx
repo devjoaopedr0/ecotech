@@ -4,7 +4,7 @@ import EmptyState from '../../compartilhado/components/EmptyState';
 import FilterToggle from '../../compartilhado/components/FilterToggle';
 import { HealthyIcon, LeafIcon, SearchIcon } from '../../compartilhado/components/icons';
 import Input from '../../compartilhado/components/Input';
-import { formatarRelativo } from '../../compartilhado/utils/format';
+import { formatarRelativo, formatarIntervalo } from '../../compartilhado/utils/format';
 import { ROTAS_INTER } from '../../routes/paths';
 import { useIntermediario } from '../useIntermediario';
 import { filtrarPlantas, type FiltroPlantas } from '../regras/plantas';
@@ -79,7 +79,7 @@ export default function MonitoramentoPlantas({ limite, filtroInicial = 'todas' }
                   <small>{m.planta.canteiro}</small>
                   <strong>{semLeitura ? '—' : `${m.planta.umidadeAtual}%`}</strong>
                   <SemaforoBadge nivel={s.nivel} rotulo={s.rotulo} />
-                  <small>{semLeitura ? 'Umidade desconhecida (sem leitura confiável)' : `Ideal: ${m.planta.faixaMin}–${m.planta.faixaMax}% · Temp. ${m.planta.temperatura.toFixed(1).replace('.', ',')} °C`}</small>
+                  <small>{semLeitura ? 'Umidade desconhecida (sem leitura confiável)' : `Ideal: ${formatarIntervalo(m.planta.faixaMin, m.planta.faixaMax)}% · Temp. ${m.planta.temperatura.toFixed(1).replace('.', ',')} °C`}</small>
                   <small>{m.ultimaLeituraMs ? `${semLeitura ? 'Última leitura registrada' : 'Atualizado'} ${formatarRelativo(m.ultimaLeituraMs)}` : 'Sem leitura registrada'}</small>
                 </Link>
               </li>

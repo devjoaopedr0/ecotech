@@ -28,7 +28,7 @@ const paraInput = (ms: number) => {
 };
 const deInput = (v: string) => new Date(`${v}T00:00:00`).getTime();
 
-export default function Relatorios({ openMenu }: { openMenu?: () => void }) {
+export default function Relatorios() {
   const { consumo, historicoIrrigacao, sensores, agora, tarifaM3, leituras, registrarLeituras, indicadores: ind } = useHorta();
   const hoje = inicioDoDia(agora);
   const [filtro, setFiltro] = useState<Filtro>('7d');
@@ -65,7 +65,7 @@ export default function Relatorios({ openMenu }: { openMenu?: () => void }) {
         return [
           formatarData(l.ts), formatarHora(l.ts), l.plantaNome, sensor?.nome ?? `#${l.sensorCodigo}`,
           sensor?.calibracao ? `${sensor.calibracao.placa} (0-${RESOLUCAO[sensor.calibracao.placa]})` : '',
-          String(l.bruto), String(l.umidade), FASE[l.fase], String(sensor?.profundidadeCm ?? ''), sensor?.posicao ?? '',
+          l.bruto === null ? '' : String(l.bruto), String(l.umidade), FASE[l.fase], String(sensor?.profundidadeCm ?? ''), sensor?.posicao ?? '',
         ];
       }),
     ]);
@@ -73,7 +73,7 @@ export default function Relatorios({ openMenu }: { openMenu?: () => void }) {
 
   return (
     <>
-      <Header icon={<DocumentIcon width={21} height={21} />} title="Relatórios" subtitle="Consumo, economia e desempenho da horta" onOpenMenu={openMenu} />
+      <Header icon={<DocumentIcon width={21} height={21} />} title="Relatórios" subtitle="Consumo, economia e desempenho da horta" />
       <div className="page-body">
         <Card
           title="Período"
@@ -169,7 +169,7 @@ export default function Relatorios({ openMenu }: { openMenu?: () => void }) {
             columns={[
               { key: 'quando', header: 'Data e hora', render: (l) => `${formatarData(l.ts)} ${formatarHora(l.ts)}` },
               { key: 'planta', header: 'Planta', render: (l) => l.plantaNome },
-              { key: 'bruto', header: 'Bruto', render: (l) => l.bruto },
+              { key: 'bruto', header: 'Bruto', render: (l) => l.bruto ?? '—' },
               { key: 'umi', header: 'Umidade', render: (l) => `${l.umidade}%` },
               { key: 'fase', header: 'Fase', render: (l) => FASE[l.fase] },
             ]}

@@ -63,6 +63,8 @@ O `app_postgres.py` é uma segunda versão, que nunca foi integrada ao `main.py`
 
 ## 3. Front novo (`app/frontend`)
 
+> **Atualização em 30/11/2026.** O retrato abaixo é o de 14/10. Desde então o front ganhou três dashboards (básica, intermediária e avançada), escolhidas no cadastro, e a camada de API: no modo API (`VITE_API_URL`) o login é real (JWT com refresh), os dados vêm do backend a cada 15 s e os comandos de irrigação, edições de planta, culturas e calibração vão para a API. Sem `VITE_API_URL`, tudo continua simulado. No celular, a navegação é uma barra inferior. Pendência: a tela de cadastro envia para `POST /usuarios`, que o backend não tem (lá é `POST /auth/register`); por enquanto, contas são criadas pelo Swagger. Detalhes em [app/frontend/README.md](../app/frontend/README.md) e [app/frontend/docs/CHANGELOG.md](../app/frontend/docs/CHANGELOG.md).
+
 **Stack:** React 19, Vite 8, TypeScript 6, React Router 7, Recharts e CSS puro com tokens de tema. O build e o lint passam.
 
 **Telas:** Login · Visão Geral · Dashboard · Monitor · Plantas · Configurações. Há também uma tela compacta para **Apple Watch**, com ligar/desligar e automático/manual.
@@ -74,11 +76,11 @@ O `app_postgres.py` é uma segunda versão, que nunca foi integrada ao `main.py`
 - A URL da API (`VITE_API_URL`) é lida, mas nenhuma chamada HTTP é feita.
 
 **Funcionalidades do legado que ainda faltam no front novo:**
-- [ ] Tela de **cadastro de conta** (hoje só existe a de login)
+- [x] Tela de **cadastro de conta** (4 etapas, com escolha do nível). No modo API o envio ainda falha: usa `POST /usuarios` em vez de `POST /auth/register`
 - [ ] **Cadastrar planta**: `adicionarPlanta` já existe no context, mas não há botão nem formulário
 - [ ] **Autocomplete do catálogo** de plantas, que preenche a faixa ideal automaticamente
-- [ ] Estatísticas de **amplitude e tendência** (média, mín e máx já existem)
-- [ ] **Faixa ideal sobreposta** no gráfico
+- [x] Estatísticas de **amplitude e tendência** (`LimitesETendencia`, `utils/horta.ts`)
+- [x] **Faixa ideal sobreposta** no gráfico (`GraficoUmidade`)
 - [ ] Relatório em **PDF** (hoje só existe CSV)
 
 ## 4. Stack alvo (igual à LUMINA)

@@ -132,8 +132,8 @@ export function gerarAlertasDeEstado(
         mensagem: `${s.localizacao} está com ${s.valor.toFixed(1)}°C (limite ${LIMITE_TEMPERATURA_ELEVADA}°C).`,
         criadoEm: 0, // alertas de estado não têm instante próprio; eventos (com horário) aparecem antes dentro da mesma gravidade
         indicador: 'Temperatura do ar',
-        valorAtual: `${s.valor.toFixed(1)} °C`,
-        limite: `máximo ${LIMITE_TEMPERATURA_ELEVADA} °C`,
+        valorAtual: `${s.valor.toFixed(1)}\u00a0°C`,
+        limite: `máximo ${LIMITE_TEMPERATURA_ELEVADA}\u00a0°C`,
         acao: 'Verifique ventilação e sombreamento da área.',
       });
     }
@@ -151,8 +151,8 @@ export function gerarAlertasDeEstado(
       mensagem: `A temperatura foliar (${folha.valor.toFixed(1)}°C) está ${(folha.valor - ar.valor).toFixed(1)}°C acima da do ar. Verifique a umidade do solo.`,
       criadoEm: 0,
       indicador: 'Temperatura foliar − temperatura do ar',
-      valorAtual: `+${(folha.valor - ar.valor).toFixed(1)} °C`,
-      limite: `a partir de +${LIMITE_FOLHA_MAIS_QUENTE} °C`,
+      valorAtual: `+${(folha.valor - ar.valor).toFixed(1)}\u00a0°C`,
+      limite: `a partir de +${LIMITE_FOLHA_MAIS_QUENTE}\u00a0°C`,
       acao: 'Confira a umidade do solo antes de decidir irrigar (é um indício, não um diagnóstico).',
     });
   }

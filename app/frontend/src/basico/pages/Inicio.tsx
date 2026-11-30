@@ -15,12 +15,12 @@ const LIMITE_PLANTAS = 4;
  *  3. As plantas que mais precisam de cuidado, com o botão de regar
  * Gráficos, históricos, sensores e números técnicos ficam nas outras dashboards.
  */
-export default function Inicio({ openMenu }: { openMenu?: () => void }) {
+export default function Inicio() {
   const { tarefas, monitoradas } = useBasico();
 
   return (
     <>
-      <Header icon={<HomeIcon width={21} height={21} />} title="Início" subtitle="Como está a sua horta" onOpenMenu={openMenu} />
+      <Header icon={<HomeIcon width={21} height={21} />} title="Início" subtitle="Como está a sua horta" />
       <div className="page-body basico">
         <SituacaoHorta />
 

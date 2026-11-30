@@ -35,7 +35,7 @@ describe('avaliarSensor — confiabilidade da leitura', () => {
     const r = avaliarSensor(sensor({ status: 'offline', ultimaLeituraMs: AGORA - 47 * 60_000 }), regulares, AGORA);
     expect(r.situacao).toBe('offline');
     expect(r.confiavel).toBe(false);
-    expect(r.detalhe).toContain('47 min');
+    expect(r.detalhe).toContain('47\u00a0min');
     expect(r.detalhe.toLowerCase()).not.toContain('defeit');
   });
 
